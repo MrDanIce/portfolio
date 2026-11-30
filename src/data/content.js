@@ -183,6 +183,45 @@ export const DATA = {
       },
     },
     {
+      slug: "terraform-azure",
+      name: "Terraform on Azure",
+      sub: "Infrastructure as Code with Plan-on-PR",
+      year: "2026",
+      category: "Cloud / IaC",
+      period: "Nov 2026",
+      stack: ["Terraform", "Azure", "GitHub Actions", "OIDC", "Azure Monitor"],
+      accent: "#5AA9FF",
+      bullets: [
+        "Provisioned an Azure VM, private network (no public IP), storage account, and CPU alerting with Terraform, using remote state and a budget alert created before anything else.",
+        "Every pull request runs fmt, validate, and plan in GitHub Actions under a read-only CI identity; applies stay manual and deliberate.",
+        "Proved repeatability: applied from a clean clone with no drift, destroyed twice cleanly, and load-tested the CPU alert, which fired 446 seconds after the load started.",
+      ],
+      details: {
+        overview:
+          "A small but complete Azure environment defined in Terraform, with the guardrails a team would expect: remote state, a read-only CI identity that can plan but never apply, cost controls set up first, and recorded evidence for every claim.",
+        sections: [
+          {
+            heading: "How it's built",
+            items: [
+              "A run-once bootstrap stack creates the budget alert, the remote-state storage account, and the read-only identity GitHub Actions uses.",
+              "The main stack provisions a resource group, VNet and subnet, a network interface with no public IP, an Ubuntu VM, a storage account, and an email action group with a CPU alert.",
+              "Every taggable resource carries a project tag, and the README documents the order to destroy things in so state is never orphaned.",
+            ],
+          },
+          {
+            heading: "Results",
+            items: [
+              "Bootstrap apply: 10 resources added. Infra apply: 9 added, then 9 added again from a clean clone with no drift.",
+              "Infra destroyed twice, 9 resources each time.",
+              "6 of 6 pull requests passed the format, validate, and plan checks.",
+              "With no public IP, CPU load was started through the Azure control plane (az vm run-command); the alert fired 446 seconds later.",
+            ],
+          },
+        ],
+        links: [{ label: "GitHub repository", href: "https://github.com/MrDanIce/lab1-terraform-azure" }],
+      },
+    },
+    {
       slug: "focusflow",
       name: "FocusFlow",
       sub: "LLM-Powered Agentic Nudging System",
@@ -243,6 +282,21 @@ export const DATA = {
       ],
     },
     {
+      slug: "qahwa",
+      name: "Qahwa",
+      sub: "Interpreter for an Experimental Programming Language",
+      year: "2025",
+      category: "Programming Languages",
+      period: "Fall 2025",
+      stack: ["Java", "ANTLR 4", "EBNF"],
+      accent: "#C8A27A",
+      bullets: [
+        "Built a small interpreted language on a 4-person SER 502 team: an EBNF grammar translated to ANTLR 4, with a visitor-based evaluator split into arithmetic, logical, variable, control-flow, and I/O handlers.",
+        "Implemented the I/O handler (print, input, and input as an expression), extending the grammar and wiring it into the evaluator.",
+        "Added a --tree flag that prints the parse tree as an S-expression before execution, and rebuilt the release JAR with all features.",
+      ],
+    },
+    {
       slug: "sign-language-translator",
       name: "Sign Language Translator",
       sub: "Real-Time ASL Recognition with CNNs",
@@ -260,7 +314,7 @@ export const DATA = {
   ],
 
   skills: {
-    Languages: ["Python", "SQL", "T-SQL", "PySpark", "JavaScript", "TypeScript", "PowerShell", "HTML/CSS", "DAX", "M Language"],
+    Languages: ["Python", "SQL", "T-SQL", "PySpark", "JavaScript", "TypeScript", "Java", "PowerShell", "HTML/CSS", "DAX", "M Language"],
     Frameworks: [
       "FastAPI",
       "Django",
@@ -277,6 +331,7 @@ export const DATA = {
       "RDKit",
     ],
     "Data & Cloud": [
+      "Azure",
       "Azure Data Factory",
       "Databricks",
       "Delta Lake",
@@ -289,6 +344,7 @@ export const DATA = {
     ],
     "DevOps & Infra": [
       "Git",
+      "Terraform",
       "GitHub Actions",
       "Azure DevOps",
       "CI/CD",
